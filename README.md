@@ -49,6 +49,12 @@ usaaddr/
 - 标题 / H1 / meta 按城市单独撰写，先做 KGR 与 SERP 空位核验再立项；
 - 分批发布，不一次性铺量。
 
+## 收录通道
+
+- Google：GSC「网址前缀」资源 `https://usaaddr.vercel.app/`，HTML 文件验证（`google69e135a5e3b76ec1.html`，需永久保留）；sitemap 已提交。
+- Bing：BWT 站点已添加（从 GSC 导入），sitemap 已提交；IndexNow key 文件 `2111b1707d361d5c2ee8d4be5190231b.txt` 放在站点根目录，推送端点 `https://api.indexnow.org/indexnow`。
+- IndexNow 推送只针对**新增或实质修改**的 URL，重复推送不会加速收录。
+
 ## 工作约定
 
 - 本项目所有操作仅限 `usaaddr/` 目录内；

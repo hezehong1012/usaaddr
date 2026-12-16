@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <link rel="icon" type="image/svg+xml" href="../favicon.svg">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Boston ZIP Code Types &amp; Address Guide | Standard, P.O. Box, Unique</title>
+  <meta name="description" content="Understand Boston ZIP code types — Standard, P.O. Box and Unique — the difference between USPS ZIP and Census ZCTA, how ZIP+4 works, and how to write a correct Boston address.">
+  <link rel="canonical" href="https://usaaddr.example.com/boston/guide">
+  <meta name="robots" content="index, follow">
+  <link rel="stylesheet" href="../assets/css/style.css?v=3">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "Boston ZIP Code Types and Address Guide",
+    "description": "How Boston ZIP codes work: Standard, P.O. Box and Unique types, ZCTA versus ZIP, ZIP+4, and address formatting.",
+    "datePublished": "2026-12-16",
+    "dateModified": "2026-12-16"
+  }
+  </script>
+  <style>
+    .prose { max-width: 820px; }
+    .prose h2 { margin-top: 2rem; }
+    .prose ul { padding-left: 1.3rem; }
+    .prose li { margin-bottom: .4rem; }
+    .case-table { font-size: .9rem; }
+    .addr-sample { background: #0d1b33; color: #e8eef8; border-radius: 12px; padding: 1.1rem 1.3rem; font-family: ui-monospace, Menlo, Consolas, monospace; font-size: .92rem; line-height: 1.7; }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="../index.html"><span class="mark">📍</span><span>UsaAddr</span></a>
+      <nav class="nav" aria-label="Primary">
+        <a href="../index.html#lookup">Lookup</a>
+        <a href="../index.html#map-section">Map</a>
+        <a href="../index.html#neighborhoods">Neighborhoods</a>
+        <a href="guide.html">ZIP Guide</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="wrap prose">
+        <span class="eyebrow">Reference guide</span>
+        <h1>Boston ZIP Code Types &amp; Address Guide</h1>
+        <p class="lead">Boston’s roughly 50 ZIP codes are not all the same kind. This guide explains the three USPS types, how they differ from Census boundaries, and how to write an address that delivers correctly.</p>
+
+        <h2>1. The three USPS ZIP code types</h2>
+        <p>The USPS assigns every ZIP a delivery type. In Boston the breakdown is <strong>32 Standard, 9 P.O. Box and 9 Unique</strong> codes.</p>
+        <ul>
+          <li><strong>Standard</strong> — ordinary ZIP codes covering street delivery to homes and businesses. Most Boston neighborhoods, such as Back Bay (02116) and Dorchester (02124), use Standard codes.</li>
+          <li><strong>P.O. Box</strong> — codes that serve only post office boxes and have no street delivery. Examples in Boston include 02112 and 02117.</li>
+          <li><strong>Unique</strong> — a ZIP assigned to a single organization, building or campus large enough to receive mail in bulk. These do not follow neighborhood boundaries.</li>
+        </ul>
+
+        <h3>Unique ZIP codes in Boston — real examples</h3>
+        <div class="table-card case-table">
+          <div class="table-scroll">
+            <table class="data">
+              <thead><tr><th>ZIP</th><th>Assigned to</th></tr></thead>
+              <tbody>
+                <tr><td>02201</td><td>Boston City Hall</td></tr>
+                <tr><td>02204</td><td>Massachusetts Department of Revenue (“Mass Tax”)</td></tr>
+                <tr><td>02206</td><td>State Street Corporation</td></tr>
+                <tr><td>02211 / 02212</td><td>Bank of America</td></tr>
+                <tr><td>02217</td><td>John Hancock (P.O. Box 505)</td></tr>
+                <tr><td>02241</td><td>Bank of America / legacy Fleet Bank Boston</td></tr>
+                <tr><td>02293</td><td>Fidelity Service Company</td></tr>
+                <tr><td>02297</td><td>Cash Management</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+        <p class="small muted">Source: USPS ZIP type and alias records, retrieved 2026-12-16. Each row is traceable in the project data file with its source row number.</p>
+
+        <h2>2. USPS ZIP vs Census ZCTA</h2>
+        <p>A ZIP code is a <strong>mail-routing concept</strong> the USPS builds around delivery routes and points, not a legal boundary. The Census Bureau cannot tabulate statistics against moving mail routes, so it creates <strong>ZIP Code Tabulation Areas (ZCTAs)</strong> — stable polygons that approximate the most common ZIP in each census block.</p>
+        <ul>
+          <li>The interactive map on this site draws 2020 ZCTA polygons, while the lookup returns the live USPS ZIP from the City of Boston.</li>
+          <li>P.O. Box and some Unique codes have no ZCTA because they cover no residential blocks.</li>
+          <li>For legal, voting or school-district questions, never rely on a ZIP; use the official municipal boundary.</li>
+        </ul>
+
+        <h2>3. What ZIP+4 adds</h2>
+        <p>A full nine-digit code (for example <strong>02114-2016</strong>) appends four digits that identify a specific block, floor, apartment group or individual high-volume mailbox. The extra four digits help the USPS sort mail more precisely and can speed delivery, but the five-digit ZIP is sufficient for most everyday mail. You can obtain the +4 from the USPS ZIP lookup tool.</p>
+
+        <h2>4. How to write a correct Boston address</h2>
+        <p>Use the USPS-preferred abbreviations (<em>St</em>, <em>Ave</em>, <em>Plz</em> for Plaza), put the unit or suite on the same line where possible, and finish with city, state and ZIP.</p>
+        <div class="addr-sample">
+          77 N Washington St Ste 202<br>
+          Boston, MA 02114
+        </div>
+        <ul>
+          <li>Always confirm the ZIP against the USPS or the City of Boston rather than guessing from a neighborhood name.</li>
+          <li>Some ZIPs span several neighborhoods — for example 02120 covers Mission Hill and parts of Roxbury.</li>
+          <li>Chestnut Hill (02467) crosses Boston, Brookline and Newton, so the same ZIP can appear in more than one city.</li>
+        </ul>
+
+        <h2>5. Methodology and how to spot-check our data</h2>
+        <p>Each Boston ZIP in our dataset is verified against three independent sources and stored with a traceable reference:</p>
+        <ul>
+          <li><strong>City of Boston SAM</strong> — live geocode and the count of real address points per ZIP, with the exact API URL for every record.</li>
+          <li><strong>USPS type records</strong> — Standard / P.O. Box / Unique classification and aliases, saved with a raw HTML snapshot and row number.</li>
+          <li><strong>U.S. Census TIGERweb</strong> — ZCTA boundaries, population, housing and area, with the exact query URL.</li>
+        </ul>
+        <p>Because mail routes change, the retrieval date is shown on every record. Re-running the published scripts reproduces the figures, so any single row can be independently checked.</p>
+        <p><a href="../index.html#lookup">← Back to the Boston ZIP lookup</a></p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="footer-grid">
+        <div>
+          <a class="brand" href="../index.html"><span class="mark">📍</span><span>UsaAddr</span></a>
+          <p class="small" style="margin-top:.7rem">Address and ZIP lookup tools built on traceable official data.</p>
+        </div>
+        <div>
+          <h4>Tools</h4>
+          <a href="../index.html#lookup">ZIP lookup</a>
+          <a href="../index.html#map-section">Boundary map</a>
+          <a href="../index.html#neighborhoods">Neighborhoods</a>
+        </div>
+        <div>
+          <h4>Reference</h4>
+          <a href="guide.html">ZIP guide</a>
+          <a href="../index.html#sources">Data sources</a>
+          <a href="../index.html#faq">FAQ</a>
+        </div>
+      </div>
+      <div class="footer-bottom">© 2026 UsaAddr. Data © USPS, City of Boston, U.S. Census Bureau. Not affiliated with the USPS.</div>
+    </div>
+  </footer>
+</body>
+</html>

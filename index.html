@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Boston ZIP Code Lookup by Address | Boston, MA ZIP Codes &amp; Map</title>
+  <meta name="description" content="Look up any Boston, MA ZIP code by street address. Free Boston ZIP lookup with an interactive boundary map, neighborhood list, and Standard, P.O. Box and Unique ZIP types. Sourced from official USPS, City of Boston and Census data.">
+  <link rel="canonical" href="https://usaaddr.example.com/">
+  <meta name="robots" content="index, follow">
+  <link rel="stylesheet" href="assets/css/style.css?v=3">
+  <link rel="stylesheet" href="https://fastly.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "Boston ZIP Code Lookup",
+    "applicationCategory": "UtilityApplication",
+    "operatingSystem": "Web",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+    "description": "Look up Boston, MA ZIP codes by street address with an interactive boundary map."
+  }
+  </script>
+  <script type="application/ld+json" id="faq-ld">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "How many ZIP codes does Boston have?",
+        "acceptedAnswer": { "@type": "Answer", "text": "Boston uses about 50 USPS ZIP codes. The City of Boston SAM address system contains active delivery addresses in 33 of them; the rest are P.O. Box or Unique codes assigned to specific buildings or institutions." }
+      },
+      {
+        "@type": "Question",
+        "name": "What is the difference between Standard, P.O. Box and Unique ZIP codes?",
+        "acceptedAnswer": { "@type": "Answer", "text": "Standard ZIPs cover ordinary street delivery. P.O. Box ZIPs serve post office boxes. Unique ZIPs are assigned to a single organization or building, for example 02201 for Boston City Hall or 02293 for Fidelity." }
+      },
+      {
+        "@type": "Question",
+        "name": "How do I find the ZIP code for a Boston street address?",
+        "acceptedAnswer": { "@type": "Answer", "text": "Enter the street address in the lookup box above. The tool queries the official City of Boston SAM geocoder and returns the matching ZIP code, neighborhood and match score." }
+      },
+      {
+        "@type": "Question",
+        "name": "Is 02467 a Boston ZIP code?",
+        "acceptedAnswer": { "@type": "Answer", "text": "Yes. 02467 is Chestnut Hill, which spans parts of Boston, Brookline and Newton and includes the Boston College campus." }
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="index.html"><span class="mark">📍</span><span>UsaAddr</span></a>
+      <nav class="nav" aria-label="Primary">
+        <a href="#lookup">Lookup</a>
+        <a href="#map-section">Map</a>
+        <a href="#neighborhoods">Neighborhoods</a>
+        <a href="boston/guide.html">ZIP Guide</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- ===== Hero + Lookup ===== -->
+    <section class="hero" id="lookup">
+      <div class="wrap">
+        <span class="eyebrow">Official-data address tool</span>
+        <h1>Boston ZIP Code Lookup</h1>
+        <p class="lead">Enter a Boston street address to get its exact ZIP code and neighborhood. Results come from the City of Boston address system, with ZIP types verified against USPS data.</p>
+
+        <div class="lookup-card">
+          <form class="lookup-form" id="lookup-form" autocomplete="off">
+            <div class="field">
+              <span class="ico">🔎</span>
+              <input type="text" id="address-input" name="address" placeholder="e.g. 77 N Washington St" aria-label="Boston street address" required>
+            </div>
+            <button class="btn" type="submit" id="lookup-btn"><span>Find ZIP</span></button>
+          </form>
+          <div class="hint-row">
+            <span class="muted small">Try:</span>
+            <button class="chip" type="button" data-q="1 City Hall Plz">1 City Hall Plz</button>
+            <button class="chip" type="button" data-q="100 Belvidere St">100 Belvidere St</button>
+            <button class="chip" type="button" data-q="1 Acorn St">1 Acorn St</button>
+          </div>
+
+          <div class="result-box" id="result-box">
+            <div class="result-main" id="result-main" hidden>
+              <div class="zip-big" id="r-zip">—</div>
+              <div><span class="rlabel">Matched address</span><div class="rval" id="r-address"></div></div>
+              <div><span class="rlabel">Neighborhood</span><div class="rval" id="r-neighborhood"></div></div>
+            </div>
+            <div class="result-meta" id="r-meta"></div>
+            <div class="match-list" id="match-list"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== Map ===== -->
+    <section class="section" id="map-section">
+      <div class="wrap">
+        <div class="section-head">
+          <div>
+            <h2>Boston ZIP Code Boundary Map</h2>
+            <p class="muted">Click any area to see its population, housing and size. Boundaries are 2020 Census ZCTA areas.</p>
+          </div>
+        </div>
+        <div class="map-layout">
+          <div id="map" role="img" aria-label="Interactive Boston ZIP code boundary map"></div>
+          <div class="map-side">
+            <div class="map-search">
+              <input type="text" id="map-search-input" placeholder="Type a ZIP e.g. 02118" aria-label="Search ZIP on map">
+              <button class="btn ghost" type="button" id="map-search-btn">Go</button>
+            </div>
+            <div class="alert warn small" id="map-note">ZCTA boundaries approximate USPS delivery areas and are tabulated by the Census Bureau.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== Neighborhoods + Table ===== -->
+    <section class="section" id="neighborhoods">
+      <div class="wrap">
+        <div class="section-head">
+          <div>
+            <h2>ZIP Codes by Boston Neighborhood</h2>
+            <p class="muted">Every active Boston ZIP with its type and population. Detail pages are linked for deeper data.</p>
+          </div>
+        </div>
+        <div class="nb-grid" id="nb-grid"></div>
+        <div style="height:1.4rem"></div>
+        <div class="table-card">
+          <div class="table-scroll">
+            <table class="data" id="zip-table">
+              <thead>
+                <tr><th>ZIP</th><th>Type</th><th>Population</th><th>Housing units</th><th>Alias / area</th></tr>
+              </thead>
+              <tbody id="zip-table-body"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== FAQ ===== -->
+    <section class="section" id="faq">
+      <div class="wrap" style="max-width:840px">
+        <h2>Frequently Asked Questions</h2>
+        <details class="faq-item" open>
+          <summary>How many ZIP codes does Boston have?</summary>
+          <div class="faq-body">Boston uses about 50 USPS ZIP codes. The City of Boston SAM address system contains active delivery addresses in 33 of them; the rest are P.O. Box or Unique codes assigned to specific buildings or institutions.</div>
+        </details>
+        <details class="faq-item">
+          <summary>What is the difference between Standard, P.O. Box and Unique ZIP codes?</summary>
+          <div class="faq-body">Standard ZIPs cover ordinary street delivery. P.O. Box ZIPs serve post office boxes. Unique ZIPs are assigned to a single organization or building, for example 02201 for Boston City Hall or 02293 for Fidelity.</div>
+        </details>
+        <details class="faq-item">
+          <summary>How do I find the ZIP code for a Boston street address?</summary>
+          <div class="faq-body">Enter the street address in the lookup box at the top. The tool queries the official City of Boston SAM geocoder and returns the matching ZIP code, neighborhood and match score.</div>
+        </details>
+        <details class="faq-item">
+          <summary>Is 02467 a Boston ZIP code?</summary>
+          <div class="faq-body">Yes. 02467 is Chestnut Hill, which spans parts of Boston, Brookline and Newton and includes the Boston College campus.</div>
+        </details>
+      </div>
+    </section>
+
+    <!-- ===== Sources ===== -->
+    <section class="section" id="sources">
+      <div class="wrap">
+        <h2>Data Sources &amp; Traceability</h2>
+        <p class="muted">Every record can be traced to an official source. Raw snapshots and per-row source URLs are kept in the project data folder for spot checks.</p>
+        <div class="src-grid">
+          <div class="src-card">
+            <h3>City of Boston SAM</h3>
+            <p class="small muted">Address geocoding and per-ZIP address counts.</p>
+            <a class="src-url" href="https://api.sam.boston.gov/geocode" target="_blank" rel="noopener">api.sam.boston.gov/geocode</a>
+          </div>
+          <div class="src-card">
+            <h3>USPS (via ZIP-Codes)</h3>
+            <p class="small muted">ZIP type classification and aliases, cross-checked with USPS.</p>
+            <a class="src-url" href="https://www.zip-codes.com/city/ma-boston.asp" target="_blank" rel="noopener">zip-codes.com/city/ma-boston.asp</a>
+          </div>
+          <div class="src-card">
+            <h3>U.S. Census Bureau</h3>
+            <p class="small muted">2020 ZCTA boundaries, population, housing and area.</p>
+            <a class="src-url" href="https://tigerweb.geo.census.gov/" target="_blank" rel="noopener">tigerweb.geo.census.gov</a>
+          </div>
+        </div>
+        <p class="small muted" style="margin-top:1rem">Data retrieved: 2026-12-16. See the <a href="boston/guide.html">ZIP guide</a> for the full methodology and known caveats.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="footer-grid">
+        <div>
+          <a class="brand" href="index.html"><span class="mark">📍</span><span>UsaAddr</span></a>
+          <p class="small" style="margin-top:.7rem">Address and ZIP lookup tools built on traceable official data.</p>
+        </div>
+        <div>
+          <h4>Tools</h4>
+          <a href="#lookup">ZIP lookup</a>
+          <a href="#map-section">Boundary map</a>
+          <a href="#neighborhoods">Neighborhoods</a>
+        </div>
+        <div>
+          <h4>Reference</h4>
+          <a href="boston/guide.html">ZIP guide</a>
+          <a href="#sources">Data sources</a>
+          <a href="#faq">FAQ</a>
+        </div>
+      </div>
+      <div class="footer-bottom">© 2026 UsaAddr. Data © USPS, City of Boston, U.S. Census Bureau. Not affiliated with the USPS.</div>
+    </div>
+  </footer>
+
+  <script src="https://fastly.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="assets/js/app.js?v=2"></script>
+</body>
+</html>

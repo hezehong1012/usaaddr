@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <link rel="icon" type="image/svg+xml" href="../favicon.svg">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ZIP Code 02113, Boston MA — Map, Population &amp; Neighborhoods</title>
+  <meta name="description" content="ZIP code 02113 (Standard) in Boston, MA covers North End. Interactive map, population, housing and area data from official City of Boston, USPS and Census sources.">
+  <meta name="robots" content="noindex, follow">
+  <link rel="canonical" href="https://usaaddr.example.com/zip/02113">
+  <link rel="stylesheet" href="../assets/css/style.css?v=3">
+  <link rel="stylesheet" href="https://fastly.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="../index.html"><span class="mark">📍</span><span>UsaAddr</span></a>
+      <nav class="nav"><a href="../index.html#lookup">Lookup</a><a href="../index.html#map-section">Map</a><a href="../boston/guide.html">ZIP Guide</a></nav>
+    </div>
+  </header>
+  <main>
+    <section class="hero">
+      <div class="wrap">
+        <span class="eyebrow">ZIP detail · noindex</span>
+        <h1>ZIP Code 02113 — Boston, MA</h1>
+        <div class="lookup-card">
+          <div class="result-main">
+            <div class="zip-big">02113</div>
+            <div><span class="rlabel">Type</span><div class="rval">Standard</div></div>
+            <div><span class="rlabel">Alias / area</span><div class="rval">—</div></div>
+          </div>
+          <div class="result-meta">
+            <div class="m"><span class="k">Population</span><span class="v">7126</span></div>
+            <div class="m"><span class="k">Housing units</span><span class="v">4598</span></div>
+            <div class="m"><span class="k">Land (km²)</span><span class="v">0.25</span></div>
+            <div class="m"><span class="k">Water (km²)</span><span class="v">0</span></div>
+          </div>
+          <h3 style="margin-top:1.2rem">Neighborhoods covered</h3>
+          <ul><li><span>North End</span></li></ul>
+          <div id="mini-map" style="height:340px;border-radius:12px;border:1px solid var(--line);margin-top:1rem"></div>
+          <p class="small muted" style="margin-top:1rem">Built 2026-12-16T03:39:19Z from City of Boston SAM, USPS and Census records. <a href="../index.html#sources">How to trace this data</a>.</p>
+          <p><a href="../index.html#neighborhoods">← All Boston ZIP codes</a></p>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer class="site-footer">
+    <div class="wrap"><div class="footer-bottom">© 2026 UsaAddr. Data © USPS, City of Boston, U.S. Census Bureau.</div></div>
+  </footer>
+  <script src="https://fastly.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script>
+    var m = L.map('mini-map').setView([42.32, -71.06], 13);
+    L.tileLayer('https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png', {attribution: '&copy; OpenStreetMap &copy; CARTO'}).addTo(m);
+    fetch('../data/boston_zip_boundaries.geojson').then(function (r) { return r.json(); }).then(function (g) {
+      var layer = L.geoJSON(g, {
+        filter: function (f) { return f.properties.ZCTA5 === '02113'; },
+        style: { color: '#0d9488', weight: 2, fillColor: '#1e5aa8', fillOpacity: 0.6 }
+      }).addTo(m);
+      if (layer.getLayers().length) m.fitBounds(layer.getBounds());
+    });
+  </script>
+</body>
+</html>

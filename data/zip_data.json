@@ -1,0 +1,728 @@
+[
+  {
+    "zip": "02108",
+    "type": "Standard",
+    "population": 4228,
+    "housing": 2321,
+    "alias": "",
+    "land": 710101,
+    "water": 14973,
+    "lat": "+42.3550969",
+    "lon": "-071.0657367",
+    "neighborhoods": [
+      "Beacon Hill",
+      "Downtown"
+    ]
+  },
+  {
+    "zip": "02109",
+    "type": "Standard",
+    "population": 3921,
+    "housing": 2639,
+    "alias": "",
+    "land": 437926,
+    "water": 294933,
+    "lat": "+42.3682153",
+    "lon": "-071.0520618",
+    "neighborhoods": [
+      "North End",
+      "Downtown"
+    ]
+  },
+  {
+    "zip": "02110",
+    "type": "Standard",
+    "population": 2921,
+    "housing": 1754,
+    "alias": "",
+    "land": 464070,
+    "water": 242405,
+    "lat": "+42.3582230",
+    "lon": "-071.0519198",
+    "neighborhoods": [
+      "North End",
+      "Downtown"
+    ]
+  },
+  {
+    "zip": "02111",
+    "type": "Standard",
+    "population": 9716,
+    "housing": 4827,
+    "alias": "",
+    "land": 506803,
+    "water": 0,
+    "lat": "+42.3506719",
+    "lon": "-071.0605260",
+    "neighborhoods": [
+      "Leather District",
+      "Downtown",
+      "Chinatown"
+    ]
+  },
+  {
+    "zip": "02112",
+    "type": "P.O. Box",
+    "population": null,
+    "housing": null,
+    "alias": "",
+    "land": null,
+    "water": null,
+    "lat": "",
+    "lon": "",
+    "neighborhoods": []
+  },
+  {
+    "zip": "02113",
+    "type": "Standard",
+    "population": 7126,
+    "housing": 4598,
+    "alias": "",
+    "land": 252656,
+    "water": 0,
+    "lat": "+42.3652653",
+    "lon": "-071.0552176",
+    "neighborhoods": [
+      "North End"
+    ]
+  },
+  {
+    "zip": "02114",
+    "type": "Standard",
+    "population": 14469,
+    "housing": 9805,
+    "alias": "",
+    "land": 1148433,
+    "water": 265592,
+    "lat": "+42.3636451",
+    "lon": "-071.0667863",
+    "neighborhoods": [
+      "Downtown",
+      "Beacon Hill",
+      "West End",
+      "North End"
+    ]
+  },
+  {
+    "zip": "02115",
+    "type": "Standard",
+    "population": 31604,
+    "housing": 11448,
+    "alias": "",
+    "land": 1840709,
+    "water": 6888,
+    "lat": "+42.3394381",
+    "lon": "-071.0944882",
+    "neighborhoods": [
+      "Back Bay",
+      "Longwood",
+      "Fenway",
+      "Mission Hill",
+      "Roxbury"
+    ]
+  },
+  {
+    "zip": "02116",
+    "type": "Standard",
+    "population": 23408,
+    "housing": 13392,
+    "alias": "",
+    "land": 1681927,
+    "water": 429920,
+    "lat": "+42.3509789",
+    "lon": "-071.0765907",
+    "neighborhoods": [
+      "South End",
+      "Chinatown",
+      "Back Bay",
+      "Beacon Hill",
+      "Downtown",
+      "Bay Village"
+    ]
+  },
+  {
+    "zip": "02117",
+    "type": "P.O. Box",
+    "population": null,
+    "housing": null,
+    "alias": "",
+    "land": null,
+    "water": null,
+    "lat": "",
+    "lon": "",
+    "neighborhoods": []
+  },
+  {
+    "zip": "02118",
+    "type": "Standard",
+    "population": 29073,
+    "housing": 15080,
+    "alias": "Roxbury",
+    "land": 2817077,
+    "water": 4897,
+    "lat": "+42.3378581",
+    "lon": "-071.0698050",
+    "neighborhoods": [
+      "South Boston",
+      "South End",
+      "Roxbury"
+    ]
+  },
+  {
+    "zip": "02119",
+    "type": "Standard",
+    "population": 29175,
+    "housing": 12446,
+    "alias": "Boston",
+    "land": 4183290,
+    "water": 0,
+    "lat": "+42.3240658",
+    "lon": "-071.0851879",
+    "neighborhoods": [
+      "Jamaica Plain",
+      "Roxbury"
+    ]
+  },
+  {
+    "zip": "02120",
+    "type": "Standard",
+    "population": 17578,
+    "housing": 6239,
+    "alias": "Boston,Mission Hill,Roxbury,Roxbury Xing",
+    "land": 1603253,
+    "water": 0,
+    "lat": "+42.3321343",
+    "lon": "-071.0966062",
+    "neighborhoods": [
+      "Mission Hill",
+      "Roxbury"
+    ]
+  },
+  {
+    "zip": "02121",
+    "type": "Standard",
+    "population": 28766,
+    "housing": 10934,
+    "alias": "Boston,Grove Hall",
+    "land": 4883838,
+    "water": 27540,
+    "lat": "+42.3054030",
+    "lon": "-071.0869710",
+    "neighborhoods": [
+      "Roxbury",
+      "Dorchester"
+    ]
+  },
+  {
+    "zip": "02122",
+    "type": "Standard",
+    "population": 24385,
+    "housing": 9529,
+    "alias": "Boston",
+    "land": 4396161,
+    "water": 534970,
+    "lat": "+42.2950881",
+    "lon": "-071.0525334",
+    "neighborhoods": [
+      "Dorchester"
+    ]
+  },
+  {
+    "zip": "02123",
+    "type": "P.O. Box",
+    "population": null,
+    "housing": null,
+    "alias": "",
+    "land": null,
+    "water": null,
+    "lat": "",
+    "lon": "",
+    "neighborhoods": []
+  },
+  {
+    "zip": "02124",
+    "type": "Standard",
+    "population": 50972,
+    "housing": 19601,
+    "alias": "Boston,Dorchester,Dorchestr Ctr",
+    "land": 7686580,
+    "water": 192763,
+    "lat": "+42.2859221",
+    "lon": "-071.0750459",
+    "neighborhoods": [
+      "Mattapan",
+      "Dorchester"
+    ]
+  },
+  {
+    "zip": "02125",
+    "type": "Standard",
+    "population": 34926,
+    "housing": 14650,
+    "alias": "Boston,Uphams Corner",
+    "land": 5614893,
+    "water": 798802,
+    "lat": "+42.3156824",
+    "lon": "-071.0555547",
+    "neighborhoods": [
+      "South Boston",
+      "Roxbury",
+      "Dorchester"
+    ]
+  },
+  {
+    "zip": "02126",
+    "type": "Standard",
+    "population": 22734,
+    "housing": 8855,
+    "alias": "Boston,Hyde Park",
+    "land": 4735336,
+    "water": 44521,
+    "lat": "+42.2776053",
+    "lon": "-071.0897001",
+    "neighborhoods": [
+      "Hyde Park",
+      "Mattapan",
+      "Dorchester"
+    ]
+  },
+  {
+    "zip": "02127",
+    "type": "Standard",
+    "population": 37939,
+    "housing": 19147,
+    "alias": "Boston,S Boston",
+    "land": 5329385,
+    "water": 1638885,
+    "lat": "+42.3353007",
+    "lon": "-071.0382163",
+    "neighborhoods": [
+      "South Boston Waterfront",
+      "Harbor Islands",
+      "Dorchester",
+      "South Boston"
+    ]
+  },
+  {
+    "zip": "02128",
+    "type": "Standard",
+    "population": 43066,
+    "housing": 18016,
+    "alias": "Boston,E Boston",
+    "land": 13013994,
+    "water": 2887417,
+    "lat": "+42.3626613",
+    "lon": "-071.0114763",
+    "neighborhoods": [
+      "East Boston"
+    ]
+  },
+  {
+    "zip": "02129",
+    "type": "Standard",
+    "population": 19120,
+    "housing": 9525,
+    "alias": "Boston",
+    "land": 3503746,
+    "water": 1257516,
+    "lat": "+42.3796570",
+    "lon": "-071.0614875",
+    "neighborhoods": [
+      "Charlestown"
+    ]
+  },
+  {
+    "zip": "02130",
+    "type": "Standard",
+    "population": 38284,
+    "housing": 17829,
+    "alias": "Boston",
+    "land": 9169349,
+    "water": 322139,
+    "lat": "+42.3081754",
+    "lon": "-071.1134714",
+    "neighborhoods": [
+      "West Roxbury",
+      "Mission Hill",
+      "Jamaica Plain",
+      "Roxbury"
+    ]
+  },
+  {
+    "zip": "02131",
+    "type": "Standard",
+    "population": 30544,
+    "housing": 12627,
+    "alias": "Boston",
+    "land": 7219981,
+    "water": 18985,
+    "lat": "+42.2823231",
+    "lon": "-071.1247457",
+    "neighborhoods": [
+      "Mattapan",
+      "West Roxbury",
+      "Roslindale",
+      "Jamaica Plain",
+      "Hyde Park"
+    ]
+  },
+  {
+    "zip": "02132",
+    "type": "Standard",
+    "population": 27111,
+    "housing": 11818,
+    "alias": "Boston,W Roxbury",
+    "land": 12597741,
+    "water": 248598,
+    "lat": "+42.2790822",
+    "lon": "-071.1604493",
+    "neighborhoods": [
+      "West Roxbury",
+      "Roslindale"
+    ]
+  },
+  {
+    "zip": "02133",
+    "type": "Standard",
+    "population": 56,
+    "housing": 28,
+    "alias": "",
+    "land": 33655,
+    "water": 0,
+    "lat": "+42.3583524",
+    "lon": "-071.0638580",
+    "neighborhoods": [
+      "Beacon Hill"
+    ]
+  },
+  {
+    "zip": "02134",
+    "type": "Standard",
+    "population": 21707,
+    "housing": 10262,
+    "alias": "Boston",
+    "land": 3200533,
+    "water": 248635,
+    "lat": "+42.3587862",
+    "lon": "-071.1295808",
+    "neighborhoods": [
+      "Allston",
+      "Brighton"
+    ]
+  },
+  {
+    "zip": "02135",
+    "type": "Standard",
+    "population": 47232,
+    "housing": 22730,
+    "alias": "Boston,Jamaica Plain",
+    "land": 6732957,
+    "water": 118310,
+    "lat": "+42.3496885",
+    "lon": "-071.1539638",
+    "neighborhoods": [
+      "Allston",
+      "Brighton"
+    ]
+  },
+  {
+    "zip": "02136",
+    "type": "Standard",
+    "population": 35102,
+    "housing": 13513,
+    "alias": "Boston,Readville",
+    "land": 11909821,
+    "water": 273099,
+    "lat": "+42.2547490",
+    "lon": "-071.1270719",
+    "neighborhoods": [
+      "Hyde Park",
+      "West Roxbury",
+      "Mattapan",
+      "Roslindale"
+    ]
+  },
+  {
+    "zip": "02137",
+    "type": "P.O. Box",
+    "population": null,
+    "housing": null,
+    "alias": "Boston,Hyde Park",
+    "land": null,
+    "water": null,
+    "lat": "",
+    "lon": "",
+    "neighborhoods": []
+  },
+  {
+    "zip": "02163",
+    "type": "Standard",
+    "population": 1391,
+    "housing": 703,
+    "alias": "Cambridge,Soldiers Field",
+    "land": 475174,
+    "water": 0,
+    "lat": "+42.3672264",
+    "lon": "-071.1250921",
+    "neighborhoods": [
+      "Allston"
+    ]
+  },
+  {
+    "zip": "02196",
+    "type": "P.O. Box",
+    "population": null,
+    "housing": null,
+    "alias": "",
+    "land": null,
+    "water": null,
+    "lat": "",
+    "lon": "",
+    "neighborhoods": []
+  },
+  {
+    "zip": "02199",
+    "type": "Standard",
+    "population": 1574,
+    "housing": 1101,
+    "alias": "",
+    "land": 148321,
+    "water": 0,
+    "lat": "+42.3474763",
+    "lon": "-071.0820329",
+    "neighborhoods": [
+      "Back Bay"
+    ]
+  },
+  {
+    "zip": "02201",
+    "type": "Unique",
+    "population": null,
+    "housing": null,
+    "alias": "Boston City Hall",
+    "land": null,
+    "water": null,
+    "lat": "",
+    "lon": "",
+    "neighborhoods": []
+  },
+  {
+    "zip": "02203",
+    "type": "Standard",
+    "population": 0,
+    "housing": 0,
+    "alias": "",
+    "land": 24997,
+    "water": 0,
+    "lat": "+42.3614446",
+    "lon": "-071.0594531",
+    "neighborhoods": [
+      "Downtown"
+    ]
+  },
+  {
+    "zip": "02204",
+    "type": "Unique",
+    "population": null,
+    "housing": null,
+    "alias": "Mass Tax,Massachusetts Tax",
+    "land": null,
+    "water": null,
+    "lat": "",
+    "lon": "",
+    "neighborhoods": []
+  },
+  {
+    "zip": "02205",
+    "type": "P.O. Box",
+    "population": 10,
+    "housing": 0,
+    "alias": "",
+    "land": 147197,
+    "water": 0,
+    "lat": "+42.3494035",
+    "lon": "-071.0556211",
+    "neighborhoods": [
+      "Downtown"
+    ]
+  },
+  {
+    "zip": "02206",
+    "type": "Unique",
+    "population": null,
+    "housing": null,
+    "alias": "State Street Corporation",
+    "land": null,
+    "water": null,
+    "lat": "",
+    "lon": "",
+    "neighborhoods": []
+  },
+  {
+    "zip": "02210",
+    "type": "Standard",
+    "population": 5808,
+    "housing": 4836,
+    "alias": "",
+    "land": 2389421,
+    "water": 1310453,
+    "lat": "+42.3480361",
+    "lon": "-071.0392835",
+    "neighborhoods": [
+      "Downtown",
+      "South Boston Waterfront"
+    ]
+  },
+  {
+    "zip": "02211",
+    "type": "Unique",
+    "population": null,
+    "housing": null,
+    "alias": "Bank of America",
+    "land": null,
+    "water": null,
+    "lat": "",
+    "lon": "",
+    "neighborhoods": []
+  },
+  {
+    "zip": "02212",
+    "type": "Unique",
+    "population": null,
+    "housing": null,
+    "alias": "Bank of America",
+    "land": null,
+    "water": null,
+    "lat": "",
+    "lon": "",
+    "neighborhoods": []
+  },
+  {
+    "zip": "02215",
+    "type": "Standard",
+    "population": 26926,
+    "housing": 10247,
+    "alias": "Boston University,Kenmore",
+    "land": 2290569,
+    "water": 334744,
+    "lat": "+42.3476346",
+    "lon": "-071.1030821",
+    "neighborhoods": [
+      "Back Bay",
+      "Allston",
+      "Fenway",
+      "Longwood"
+    ]
+  },
+  {
+    "zip": "02217",
+    "type": "Unique",
+    "population": null,
+    "housing": null,
+    "alias": "John Hancock P O Box 505",
+    "land": null,
+    "water": null,
+    "lat": "",
+    "lon": "",
+    "neighborhoods": []
+  },
+  {
+    "zip": "02222",
+    "type": "Standard",
+    "population": null,
+    "housing": null,
+    "alias": "",
+    "land": null,
+    "water": null,
+    "lat": "",
+    "lon": "",
+    "neighborhoods": []
+  },
+  {
+    "zip": "02241",
+    "type": "Unique",
+    "population": null,
+    "housing": null,
+    "alias": "Bank of America,Fleet Bank Boston",
+    "land": null,
+    "water": null,
+    "lat": "",
+    "lon": "",
+    "neighborhoods": []
+  },
+  {
+    "zip": "02283",
+    "type": "P.O. Box",
+    "population": null,
+    "housing": null,
+    "alias": "",
+    "land": null,
+    "water": null,
+    "lat": "",
+    "lon": "",
+    "neighborhoods": []
+  },
+  {
+    "zip": "02284",
+    "type": "P.O. Box",
+    "population": null,
+    "housing": null,
+    "alias": "",
+    "land": null,
+    "water": null,
+    "lat": "",
+    "lon": "",
+    "neighborhoods": []
+  },
+  {
+    "zip": "02293",
+    "type": "Unique",
+    "population": null,
+    "housing": null,
+    "alias": "Fidelity Service Company",
+    "land": null,
+    "water": null,
+    "lat": "",
+    "lon": "",
+    "neighborhoods": []
+  },
+  {
+    "zip": "02297",
+    "type": "Unique",
+    "population": null,
+    "housing": null,
+    "alias": "Cash Management",
+    "land": null,
+    "water": null,
+    "lat": "",
+    "lon": "",
+    "neighborhoods": []
+  },
+  {
+    "zip": "02298",
+    "type": "P.O. Box",
+    "population": null,
+    "housing": null,
+    "alias": "",
+    "land": null,
+    "water": null,
+    "lat": "",
+    "lon": "",
+    "neighborhoods": []
+  },
+  {
+    "zip": "02467",
+    "type": "Standard",
+    "population": 22626,
+    "housing": 7260,
+    "alias": "Chestnut Hill",
+    "land": 12705667,
+    "water": 476665,
+    "lat": "+42.3142985",
+    "lon": "-071.1527563",
+    "neighborhoods": [
+      "West Roxbury",
+      "Brighton"
+    ]
+  }
+]

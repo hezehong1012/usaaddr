@@ -12,15 +12,20 @@
 
 ```
 usaaddr/
-├── index.html          # 站点首页 / 工具入口（待建）
-├── boston/             # Boston, MA 城市工具页（首个城市）
+├── index.html          # 中心页：查询工具 + 地图 + 51 行数据表（可索引）
+├── sources.html        # 数据来源与方法论、字段级溯源、勘误渠道（可索引）
+├── privacy.html        # 隐私政策：无 cookie / 无分析 / 第三方请求清单（noindex, follow）
+├── boston/             # 主题页 guide.html：ZIP 类型与地址规范（可索引）
+├── zip/                # 子辐射页：33 个 ZIP 详情（noindex, follow）
 ├── assets/
 │   ├── css/            # 样式
 │   └── js/             # 查询逻辑、地图交互
-├── data/               # ZIP 列表 / GeoJSON 等本地数据
-├── docs/               # 竞品分析、关键词、立项文档
+├── data/               # ZIP 列表 / GeoJSON / 采集与构建脚本
+├── docs/               # 竞品分析、立项与信息架构文档
 └── README.md
 ```
+
+收录策略：sitemap 只放 `/`、`/boston/guide`、`/sources` 三个可索引页；`/zip/*` 与 `/privacy` 为 `noindex, follow`，仅用于承接内部链接与信任信号，不占用收录配额。
 
 新增城市时在根目录按城市 slug 建同级目录（如 `chicago/`），共享 `assets/` 与 `data/`。
 
@@ -38,7 +43,8 @@ usaaddr/
 
 ## SEO 约定
 
-- 结构化数据：`PostalAddress` / `FAQPage` Schema；
+- 结构化数据：`WebApplication` / `Organization` / `FAQPage` / `WebPage` Schema；
+- 信任信号：`/sources` 提供字段级溯源 + 已知局限 + 公开勘误（GitHub Issues），`/privacy` 声明无 cookie、无分析、无广告；
 - 每个城市页独立设计切入角度与布局，禁止仅替换关键词的孪生页面；
 - 标题 / H1 / meta 按城市单独撰写，先做 KGR 与 SERP 空位核验再立项；
 - 分批发布，不一次性铺量。

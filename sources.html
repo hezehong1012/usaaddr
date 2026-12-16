@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Boston ZIP Data Sources &amp; Methodology | UsaAddr</title>
+  <meta name="description" content="Field-by-field provenance for every Boston ZIP record on this site: City of Boston SAM address data, USPS-derived ZIP types, 2020 Census ZCTA population and boundaries. Includes spot-check instructions, known limits and a corrections channel.">
+  <link rel="canonical" href="https://usaaddr.vercel.app/sources">
+  <meta name="robots" content="index, follow">
+  <link rel="stylesheet" href="/assets/css/style.css?v=3">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "name": "Boston ZIP Data Sources & Methodology",
+    "description": "Provenance, build method, known limits and corrections policy for the Boston ZIP dataset published by UsaAddr.",
+    "dateModified": "2026-12-16",
+    "isPartOf": { "@type": "WebSite", "name": "UsaAddr", "url": "https://usaaddr.vercel.app/" },
+    "publisher": {
+      "@type": "Organization",
+      "name": "UsaAddr",
+      "url": "https://usaaddr.vercel.app/",
+      "sameAs": "https://github.com/hezehong1012/usaaddr"
+    }
+  }
+  </script>
+  <style>
+    .prose { max-width: 860px; }
+    .prose h2 { margin-top: 2.2rem; }
+    .prose h3 { margin-top: 1.4rem; }
+    .prose ul, .prose ol { padding-left: 1.3rem; }
+    .prose li { margin-bottom: .45rem; }
+    .prose table { width: 100%; min-width: 620px; border-collapse: collapse; table-layout: fixed; font-size: .85rem; margin: .8rem 0 1.2rem; }
+    .prose th, .prose td { border: 1px solid var(--line); padding: .5rem .6rem; text-align: left; vertical-align: top; overflow-wrap: anywhere; }
+    .prose th { background: var(--bg); font-size: .8rem; }
+    .prose code { background: var(--bg); padding: .06rem .3rem; border-radius: 5px; font-size: .8rem; overflow-wrap: anywhere; }
+    .prose .step { border-left: 3px solid var(--blue-2); padding-left: 1rem; margin: 1rem 0; }
+    .meta-line { font-size: .85rem; color: var(--muted); }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="/"><span class="mark">📍</span><span>UsaAddr</span></a>
+      <nav class="nav" aria-label="Primary">
+        <a href="/#lookup">Lookup</a>
+        <a href="/#map-section">Map</a>
+        <a href="/#neighborhoods">Neighborhoods</a>
+        <a href="/boston/guide">ZIP Guide</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="wrap prose">
+        <span class="eyebrow">Provenance</span>
+        <h1>Data Sources &amp; Methodology</h1>
+        <p class="lead">Every ZIP code, type, population figure and boundary on this site comes from one of three public data systems. This page states which record each field comes from, how the dataset is assembled, and how you can audit any single row yourself.</p>
+        <p class="meta-line">Dataset built 2026-12-16 · 51 ZIP records · 33 with street-level addresses · 26 neighborhoods with data · 33 Census boundary polygons</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="wrap prose">
+        <h2>The three source systems</h2>
+        <div class="src-grid">
+          <div class="src-card">
+            <h3>1. City of Boston SAM</h3>
+            <p class="small muted">The city's authoritative address system. Supplies address-to-ZIP geocoding, the per-ZIP address counts, and the planning-neighborhood field we aggregate.</p>
+            <a class="src-url" href="https://api.sam.boston.gov" target="_blank" rel="noopener">api.sam.boston.gov</a><br>
+            <a class="src-url" href="https://testgeocoder.boston.gov/" target="_blank" rel="noopener">testgeocoder.boston.gov (docs)</a>
+          </div>
+          <div class="src-card">
+            <h3>2. USPS ZIP classification</h3>
+            <p class="small muted">Whether a ZIP is Standard, P.O. Box or Unique, plus the associated place name. Transcribed from the ZIP-Codes.com Boston table and archived as a local snapshot.</p>
+            <a class="src-url" href="https://www.zip-codes.com/city/ma-boston.asp" target="_blank" rel="noopener">zip-codes.com/city/ma-boston.asp</a>
+          </div>
+          <div class="src-card">
+            <h3>3. U.S. Census Bureau</h3>
+            <p class="small muted">2020 ZCTA boundaries and attributes: population, housing units, land and water area, centroid coordinates.</p>
+            <a class="src-url" href="https://tigerweb.geo.census.gov/arcgis/rest/services/TIGERweb/PUMA_TAD_TAZ_UGA_ZCTA/MapServer" target="_blank" rel="noopener">TIGERweb · 2020 ZCTA layer</a>
+          </div>
+        </div>
+
+        <h2>Field-by-field provenance</h2>
+        <p>The table below is the contract for every number on the site. "Spot-check" is the action that reproduces the value from the public source.</p>
+        <div class="table-card">
+          <div class="table-scroll">
+            <table>
+              <colgroup>
+                <col style="width:24%"><col style="width:14%"><col style="width:30%"><col style="width:32%">
+              </colgroup>
+              <thead>
+                <tr><th>Field you see</th><th>Source</th><th>Exact record used</th><th>How to spot-check</th></tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Address → ZIP, neighborhood, match score</td>
+                  <td>City of Boston SAM</td>
+                  <td><code>/geocode</code> response: <code>zip</code>, <code>planning_neighborhood</code>, <code>match_score</code></td>
+                  <td>Open <code>api.sam.boston.gov/geocode?address=1+City+Hall+Plz</code></td>
+                </tr>
+                <tr>
+                  <td>Whether a ZIP has real street addresses</td>
+                  <td>City of Boston SAM</td>
+                  <td><code>/addresses_by_zip</code> → <code>pagination.total_count</code></td>
+                  <td>Call the endpoint for any ZIP; count 0 means no delivery points</td>
+                </tr>
+                <tr>
+                  <td>ZIP type (Standard / P.O. Box / Unique)</td>
+                  <td>USPS, via ZIP-Codes.com table</td>
+                  <td>Archived HTML snapshot, table row number recorded per ZIP</td>
+                  <td>Open the snapshot, jump to the recorded row, compare the Type column</td>
+                </tr>
+                <tr>
+                  <td>Alias / area name</td>
+                  <td>Same table</td>
+                  <td>Alias column of the same row</td>
+                  <td>Same as above</td>
+                </tr>
+                <tr>
+                  <td>Population, housing units</td>
+                  <td>2020 Census</td>
+                  <td>ZCTA attributes <code>POP100</code>, <code>HU100</code></td>
+                  <td>Query TIGERweb layer 1 with <code>ZCTA5='02118'</code></td>
+                </tr>
+                <tr>
+                  <td>Land / water area, map centroid</td>
+                  <td>2020 Census</td>
+                  <td><code>AREALAND</code>, <code>AREAWATER</code>, <code>INTPTLAT</code>, <code>INTPTLON</code></td>
+                  <td>Same query; areas are square metres, converted to km² on the page</td>
+                </tr>
+                <tr>
+                  <td>Boundary polygons on the map</td>
+                  <td>2020 Census</td>
+                  <td>TIGERweb geometry per ZCTA, stored as GeoJSON</td>
+                  <td>Same layer, request <code>returnGeometry=true</code></td>
+                </tr>
+                <tr>
+                  <td>Which neighborhoods a ZIP touches</td>
+                  <td>Derived by us from SAM</td>
+                  <td>Distinct <code>planning_neighborhood</code> values across all address points in that ZIP</td>
+                  <td>Aggregate <code>/addresses_by_zip</code> output; not a published figure</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <h2>How the dataset is built</h2>
+        <p>Five reproducible steps, in order. Each step writes a file that the next step consumes, so any stage can be re-run and diffed.</p>
+        <div class="step">
+          <h3>Step 1 — Verify which ZIPs are real delivery areas</h3>
+          <p class="small">64 candidate codes are queried one by one against SAM. 33 return street addresses; the remainder are P.O. Box or Unique codes with no delivery points. Every request URL and HTTP status is stored, so a failed or empty ZIP is visibly a data fact rather than an omission.</p>
+        </div>
+        <div class="step">
+          <h3>Step 2 — Capture ZIP types from a fixed snapshot</h3>
+          <p class="small">The ZIP-Codes.com Boston table is downloaded once and archived. The parser records, for each row, the snapshot path, the 1-based row number and the character offset — so a type can be re-read from the exact bytes we saw, even if the live page later changes.</p>
+        </div>
+        <div class="step">
+          <h3>Step 3 — Aggregate the neighbourhood field</h3>
+          <p class="small">All address points are paged through SAM (about 400 requests) to build a two-way ZIP ↔ neighborhood map. Addresses that carry no neighborhood are skipped and counted separately rather than filled with a placeholder.</p>
+        </div>
+        <div class="step">
+          <h3>Step 4 — Pull Census boundaries and attributes</h3>
+          <p class="small">One request per ZIP to TIGERweb layer 1. All 33 return a polygon; a missing polygon would break the build instead of silently rendering an empty map.</p>
+        </div>
+        <div class="step">
+          <h3>Step 5 — Merge into one master file</h3>
+          <p class="small">The merge uses the union of the transcribed table and the set of ZIPs that SAM proves have addresses. That union is why 02467 (Chestnut Hill) appears: it is absent from the ZIP-Codes Boston table, but SAM holds 1,676 addresses in it and Census publishes a polygon, so dropping it would have been wrong.</p>
+        </div>
+
+        <h2>Worked example: tracing ZIP 02118</h2>
+        <p>The site shows 02118 as <strong>Standard</strong>, alias <strong>Roxbury</strong>, population <strong>29,073</strong>, housing <strong>15,080</strong>, land <strong>2.82 km²</strong>. Those six numbers come from three places:</p>
+        <ul>
+          <li><strong>Type and alias</strong> — snapshot row 11 of the archived ZIP-Codes Boston table.</li>
+          <li><strong>Population and housing</strong> — Census ZCTA 02118, attributes POP100 / HU100.</li>
+          <li><strong>Land area</strong> — the same ZCTA record, AREALAND 2,817,077 m².</li>
+          <li><strong>Address count</strong> — 19,294 records returned by SAM for this ZIP, retrieved 2026-12-16; it is what qualifies the ZIP as a street-delivery area.</li>
+        </ul>
+        <p class="small muted">Note the deliberate mismatch: population is measured on the Census ZCTA, the address count on the USPS delivery area. They answer different questions and are never added together or averaged.</p>
+
+        <h2>What this data cannot tell you</h2>
+        <p>Stating limits is part of the method. The following are known and intentional:</p>
+        <ul>
+          <li><strong>A ZIP is a mail-routing concept, not a legal boundary.</strong> School assignment, voting precincts, property tax and utility districts do not follow ZIP lines. Use the city or county source for those.</li>
+          <li><strong>ZCTA ≠ ZIP.</strong> The Census draws ZCTAs to approximate ZIP areas; edges differ, and some ZIPs have no ZCTA at all. Population and area are therefore approximate for any given address.</li>
+          <li><strong>51 rows is not "all Boston ZIPs"</strong> forever. It is the USPS list for Boston plus 02467; only 33 of those carry street addresses today.</li>
+          <li><strong>Address counts drift.</strong> SAM is a live system, not a frozen file. Two ZIPs changed between passes on the same day — 02127 came back 23,856 on the verification pass and 23,887 on the aggregation pass; 02215 came back 15,222 and then 15,342. We keep the verification pass for consistency and log the drift rather than forcing the numbers to agree.</li>
+          <li><strong>Neighborhood names are City of Boston planning neighborhoods</strong>, not formal statistical areas, and a ZIP can straddle several of them (02120 covers both Mission Hill and Roxbury).</li>
+          <li><strong>Snapshot date.</strong> Figures are as of 2026-12-16. For delivery-critical decisions, confirm with the <a href="https://tools.usps.com/zip-code-lookup.htm" target="_blank" rel="noopener">USPS ZIP Code Lookup</a>.</li>
+        </ul>
+
+        <h2>Corrections and contact</h2>
+        <p>If a row is wrong, the fix is a data change, not a rewrite. Send the ZIP, the field, the value you believe is correct and a link to the official source:</p>
+        <ul>
+          <li>Open an issue at <a href="https://github.com/hezehong1012/usaaddr/issues" target="_blank" rel="noopener">github.com/hezehong1012/usaaddr/issues</a> — this is the public audit log, and the same repository holds the full pipeline.</li>
+        </ul>
+        <p class="small muted">Accepted corrections are applied to the source file, rebuilt, and reflected in the "last updated" date on the affected page. We do not edit a figure without changing the record it came from.</p>
+
+        <h2>Who runs this site, and why</h2>
+        <p>UsaAddr is an independent, non-commercial project. It exists because the ZIP results that rank for Boston are mostly static images, outdated tables or lead-generation pages that never say where a number came from. The goal here is narrower: one address box that returns the city's own answer, and a dataset where every figure points back to a public record.</p>
+        <ul>
+          <li><strong>No accounts, no ads, no affiliate links, no tracking scripts.</strong> See the <a href="/privacy">privacy policy</a> for exactly what leaves your browser.</li>
+          <li><strong>Not affiliated with</strong> the USPS, the City of Boston or the U.S. Census Bureau. Trademarks belong to their owners.</li>
+          <li><strong>Auditable by design:</strong> source scripts, request manifests and the archived snapshot are in the public repository, so a row can be regenerated rather than trusted.</li>
+        </ul>
+
+        <h2>Attribution and licensing</h2>
+        <ul>
+          <li>U.S. Census Bureau data — public domain.</li>
+          <li>City of Boston SAM address data — published by the City of Boston for public use; address records belong to the city.</li>
+          <li>ZIP type and alias values — transcribed from ZIP-Codes.com, which compiles USPS data; the transcription covers Boston only and retains row-level attribution.</li>
+          <li>Basemap tiles — © OpenStreetMap contributors, © CARTO. Map library — Leaflet (BSD-2-Clause).</li>
+        </ul>
+        <p class="meta-line" style="margin-top:1.4rem">Page last updated 2026-12-16 · Dataset built 2026-12-16 · <a href="/">Back to the Boston ZIP lookup</a></p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="footer-grid">
+        <div>
+          <a class="brand" href="/"><span class="mark">📍</span><span>UsaAddr</span></a>
+          <p class="small" style="margin-top:.7rem">Address and ZIP lookup tools built on traceable official data.</p>
+        </div>
+        <div>
+          <h4>Tools</h4>
+          <a href="/#lookup">ZIP lookup</a>
+          <a href="/#map-section">Boundary map</a>
+          <a href="/#neighborhoods">Neighborhoods</a>
+        </div>
+        <div>
+          <h4>Reference</h4>
+          <a href="/boston/guide">ZIP guide</a>
+          <a href="/sources">Data sources</a>
+          <a href="/privacy">Privacy policy</a>
+        </div>
+      </div>
+      <div class="footer-bottom">© 2026 UsaAddr. Data © USPS, City of Boston, U.S. Census Bureau. Not affiliated with the USPS.</div>
+    </div>
+  </footer>
+</body>
+</html>

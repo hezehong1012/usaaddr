@@ -188,7 +188,7 @@
     });
     document.getElementById('zip-table-body').innerHTML = rows.map(function (d) {
       return '<tr>' +
-        '<td><a class="zip-link" href="zip/' + d.zip + '.html">' + esc(d.zip) + '</a></td>' +
+        '<td><a class="zip-link" href="/zip/' + d.zip + '">' + esc(d.zip) + '</a></td>' +
         '<td><span class="tag ' + tagClass(d.type) + '">' + esc(d.type) + '</span></td>' +
         '<td>' + fmt(d.population) + '</td>' +
         '<td>' + fmt(d.housing) + '</td>' +
@@ -211,7 +211,7 @@
     var names = Object.keys(groups).sort();
     document.getElementById('nb-grid').innerHTML = names.map(function (nb) {
       var zips = groups[nb].sort().map(function (z) {
-        return '<a href="zip/' + z + '.html">' + esc(z) + '</a>';
+        return '<a href="/zip/' + z + '">' + esc(z) + '</a>';
       }).join('');
       return '<div class="nb-card"><h3>' + esc(nb) + '</h3>' +
         '<div class="zips">' + zips + '</div></div>';

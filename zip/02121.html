@@ -14,8 +14,8 @@
 <body>
   <header class="site-header">
     <div class="wrap header-inner">
-      <a class="brand" href="../index.html"><span class="mark">📍</span><span>UsaAddr</span></a>
-      <nav class="nav"><a href="../index.html#lookup">Lookup</a><a href="../index.html#map-section">Map</a><a href="../boston/guide.html">ZIP Guide</a></nav>
+      <a class="brand" href="/"><span class="mark">📍</span><span>UsaAddr</span></a>
+      <nav class="nav"><a href="/#lookup">Lookup</a><a href="/#map-section">Map</a><a href="/boston/guide">ZIP Guide</a></nav>
     </div>
   </header>
   <main>
@@ -38,14 +38,34 @@
           <h3 style="margin-top:1.2rem">Neighborhoods covered</h3>
           <ul><li><span>Roxbury</span></li><li><span>Dorchester</span></li></ul>
           <div id="mini-map" style="height:340px;border-radius:12px;border:1px solid var(--line);margin-top:1rem"></div>
-          <p class="small muted" style="margin-top:1rem">Built 2026-12-16T03:39:19Z from City of Boston SAM, USPS and Census records. <a href="../index.html#sources">How to trace this data</a>.</p>
-          <p><a href="../index.html#neighborhoods">← All Boston ZIP codes</a></p>
+          <p class="small muted" style="margin-top:1rem">Built 2026-12-16T07:30:24Z from City of Boston SAM, USPS and Census records. <a href="/sources">How to trace this data</a>.</p>
+          <p><a href="/#neighborhoods">← All Boston ZIP codes</a></p>
         </div>
       </div>
     </section>
   </main>
   <footer class="site-footer">
-    <div class="wrap"><div class="footer-bottom">© 2026 UsaAddr. Data © USPS, City of Boston, U.S. Census Bureau.</div></div>
+    <div class="wrap">
+      <div class="footer-grid">
+        <div>
+          <a class="brand" href="/"><span class="mark">📍</span><span>UsaAddr</span></a>
+          <p class="small" style="margin-top:.7rem">Address and ZIP lookup tools built on traceable official data.</p>
+        </div>
+        <div>
+          <h4>Tools</h4>
+          <a href="/#lookup">ZIP lookup</a>
+          <a href="/#map-section">Boundary map</a>
+          <a href="/#neighborhoods">Neighborhoods</a>
+        </div>
+        <div>
+          <h4>Reference</h4>
+          <a href="/boston/guide">ZIP guide</a>
+          <a href="/sources">Data sources</a>
+          <a href="/privacy">Privacy policy</a>
+        </div>
+      </div>
+      <div class="footer-bottom">© 2026 UsaAddr. Data © USPS, City of Boston, U.S. Census Bureau. Not affiliated with the USPS. No ads, no accounts, no tracking.</div>
+    </div>
   </footer>
   <script src="https://fastly.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js"></script>
   <script>

@@ -15,10 +15,33 @@
     "@context": "https://schema.org",
     "@type": "WebApplication",
     "name": "Boston ZIP Code Lookup",
+    "url": "https://usaaddr.vercel.app/",
     "applicationCategory": "UtilityApplication",
     "operatingSystem": "Web",
+    "isAccessibleForFree": true,
+    "dateModified": "2026-12-16",
     "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
-    "description": "Look up Boston, MA ZIP codes by street address with an interactive boundary map."
+    "description": "Look up Boston, MA ZIP codes by street address with an interactive boundary map.",
+    "publisher": {
+      "@type": "Organization",
+      "name": "UsaAddr",
+      "url": "https://usaaddr.vercel.app/",
+      "sameAs": "https://github.com/hezehong1012/usaaddr"
+    },
+    "isBasedOn": [
+      "https://api.sam.boston.gov",
+      "https://tigerweb.geo.census.gov/arcgis/rest/services/TIGERweb/PUMA_TAD_TAZ_UGA_ZCTA/MapServer"
+    ]
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    "name": "UsaAddr",
+    "url": "https://usaaddr.vercel.app/",
+    "description": "Independent address and ZIP code lookup tools built on traceable public data.",
+    "sameAs": "https://github.com/hezehong1012/usaaddr"
   }
   </script>
   <script type="application/ld+json" id="faq-ld">
@@ -53,12 +76,12 @@
 <body>
   <header class="site-header">
     <div class="wrap header-inner">
-      <a class="brand" href="index.html"><span class="mark">📍</span><span>UsaAddr</span></a>
+      <a class="brand" href="/"><span class="mark">📍</span><span>UsaAddr</span></a>
       <nav class="nav" aria-label="Primary">
-        <a href="#lookup">Lookup</a>
-        <a href="#map-section">Map</a>
-        <a href="#neighborhoods">Neighborhoods</a>
-        <a href="boston/guide.html">ZIP Guide</a>
+        <a href="/#lookup">Lookup</a>
+        <a href="/#map-section">Map</a>
+        <a href="/#neighborhoods">Neighborhoods</a>
+        <a href="/boston/guide">ZIP Guide</a>
       </nav>
     </div>
   </header>
@@ -190,7 +213,8 @@
             <a class="src-url" href="https://tigerweb.geo.census.gov/" target="_blank" rel="noopener">tigerweb.geo.census.gov</a>
           </div>
         </div>
-        <p class="small muted" style="margin-top:1rem">Data retrieved: 2026-12-16. See the <a href="boston/guide.html">ZIP guide</a> for the full methodology and known caveats.</p>
+        <p class="small muted" style="margin-top:1rem">Data retrieved: 2026-12-16. Every figure is traceable to a public record — see <a href="/sources">data sources &amp; methodology</a> for the field-by-field provenance, the known limits, and how to spot-check a row yourself. The <a href="/boston/guide">ZIP guide</a> explains the ZIP types and address rules.</p>
+        <p class="small muted" style="margin-top:.6rem">Independent tool: no ads, no accounts, no tracking. Not affiliated with the USPS or the City of Boston. Corrections are handled in public at <a href="https://github.com/hezehong1012/usaaddr/issues" target="_blank" rel="noopener">the project repository</a>.</p>
       </div>
     </section>
   </main>
@@ -199,23 +223,24 @@
     <div class="wrap">
       <div class="footer-grid">
         <div>
-          <a class="brand" href="index.html"><span class="mark">📍</span><span>UsaAddr</span></a>
+          <a class="brand" href="/"><span class="mark">📍</span><span>UsaAddr</span></a>
           <p class="small" style="margin-top:.7rem">Address and ZIP lookup tools built on traceable official data.</p>
         </div>
         <div>
           <h4>Tools</h4>
-          <a href="#lookup">ZIP lookup</a>
-          <a href="#map-section">Boundary map</a>
-          <a href="#neighborhoods">Neighborhoods</a>
+          <a href="/#lookup">ZIP lookup</a>
+          <a href="/#map-section">Boundary map</a>
+          <a href="/#neighborhoods">Neighborhoods</a>
         </div>
         <div>
           <h4>Reference</h4>
-          <a href="boston/guide.html">ZIP guide</a>
-          <a href="#sources">Data sources</a>
-          <a href="#faq">FAQ</a>
+          <a href="/boston/guide">ZIP guide</a>
+          <a href="/sources">Data sources</a>
+          <a href="/privacy">Privacy policy</a>
+          <a href="/#faq">FAQ</a>
         </div>
       </div>
-      <div class="footer-bottom">© 2026 UsaAddr. Data © USPS, City of Boston, U.S. Census Bureau. Not affiliated with the USPS.</div>
+      <div class="footer-bottom">© 2026 UsaAddr. Data © USPS, City of Boston, U.S. Census Bureau. Not affiliated with the USPS. No ads, no accounts, no tracking.</div>
     </div>
   </footer>
 

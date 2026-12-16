@@ -3,7 +3,7 @@ $ErrorActionPreference = 'Stop'
 $root = Split-Path -Parent $MyInvocation.MyCommand.Path   # data/
 $siteRoot = Split-Path -Parent $root                     # usaaddr/
 $builtAt = (Get-Date).ToUniversalTime().ToString('yyyy-MM-ddTHH:mm:ssZ')
-$baseUrl = 'https://usaaddr.example.com'
+$baseUrl = 'https://usaaddr.vercel.app'
 
 $master = Import-Csv (Join-Path $root 'boston_zip_master.csv')
 $nbMapPath = Join-Path $root 'zip_neighborhood_map.json'

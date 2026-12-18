@@ -54,7 +54,7 @@ function HtmlPage($d) {
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>ZIP Code $zip, Boston MA — Map, Population &amp; Neighborhoods</title>
-  <meta name="description" content="ZIP code $zip ($($d.type)) in Boston, MA covers $($d.neighborhoods -join ', '). Interactive map, population, housing and area data from official City of Boston, USPS and Census sources.">
+  <meta name="description" content="ZIP $zip ($($d.type)) in Boston, MA: population, housing, area and neighborhoods on an interactive map. Data from City of Boston, USPS and Census records.">
   <meta name="robots" content="noindex, follow">
   <link rel="canonical" href="$baseUrl/zip/$zip">
   <link rel="stylesheet" href="../assets/css/style.css?v=3">
